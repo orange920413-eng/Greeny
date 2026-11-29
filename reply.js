@@ -23,10 +23,10 @@ showCount();
 let edited = false;
 form.addEventListener('input', () => { edited = true; });
 form.addEventListener('change', showCount);
-const endpoint = 'https://gin-greeny-shanghai-2027.bettergreeny.chatgpt.site/api/reply';
+const endpoint = 'https://gin-greeny-rsvp.onrender.com/api/reply';
 async function readReply() {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 4500);
+  const timer = setTimeout(() => controller.abort(), 15000);
   try {
     const response = await fetch(endpoint, {cache: 'no-store', signal: controller.signal,
       headers: {Authorization: 'Bearer ' + editKey}});
@@ -53,11 +53,12 @@ form.addEventListener('submit', async event => {
   if (!name) { form.elements.guest.focus(); return; }
   button.disabled = true;
   showStatus('正在提交…', 'Sending…');
+  const waiting = setTimeout(() => showStatus('首次连接可能需要约一分钟，请保持页面打开。', 'The first connection can take about a minute. Please keep this page open.'), 6000);
   const attending = form.elements.attending.value === 'yes';
   const guests = attending ? Number(count.value) : 0;
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 9000);
+    const timeout = setTimeout(() => controller.abort(), 90000);
     const result = await fetch(endpoint, {
       method: 'POST', signal: controller.signal,
       headers: {'Content-Type': 'text/plain;charset=UTF-8'},
@@ -72,5 +73,5 @@ form.addEventListener('submit', async event => {
     } else {
       showStatus('未能确认收到回执。请稍后在此重试。', 'Please try again here.');
     }
-  } finally { button.disabled = false; }
+  } finally { clearTimeout(waiting); button.disabled = false; }
 });
