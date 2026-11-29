@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: gin-greeny-rsvp
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: node --check server.mjs
+    startCommand: node server.mjs
+    healthCheckPath: /health

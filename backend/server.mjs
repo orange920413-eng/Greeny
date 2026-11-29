@@ -9,6 +9,7 @@ http.createServer(async (req, res) => {
     res.writeHead(status, {'Content-Type':'application/json', 'Cache-Control':'no-store'});
     res.end(JSON.stringify(value));
   };
+  if (req.method === 'GET' && req.url === '/health') return finish(200, {ok:true});
   if (req.url !== '/api/reply') return finish(404, null);
   if (req.headers.origin && req.headers.origin !== origin) return finish(403, null);
   res.setHeader('Access-Control-Allow-Origin', origin);
