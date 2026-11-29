@@ -1,8 +1,3 @@
-const alternative = document.getElementById('alternative');
-alternative.addEventListener('toggle', () => {
-  const frame = alternative.querySelector('iframe');
-  if (alternative.open && !frame.hasAttribute('src')) frame.src = frame.dataset.src;
-});
 const form = document.getElementById('rsvp');
 const party = document.getElementById('party');
 const count = document.getElementById('count');
@@ -75,8 +70,7 @@ form.addEventListener('submit', async event => {
     if (saved && saved.name === name && Boolean(saved.attending) === attending && saved.guests === guests) {
       showStatus('谢谢，已收到你的回执。', 'Thank you, your reply is saved.');
     } else {
-      showStatus('未能确认收到回执。你可以重试，或填写下方备用表单。', 'Please retry or use the backup form below.');
-      alternative.open = true;
+      showStatus('未能确认收到回执。请稍后在此重试。', 'Please try again here.');
     }
   } finally { button.disabled = false; }
 });
