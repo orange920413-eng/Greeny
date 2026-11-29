@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Invitation Song";
-  src: url("./fonts/invitation-song.woff") format("woff");
+  src: url("./fonts/invitation-song-film.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -114,3 +114,16 @@ cite span { margin-left: .35em; font-style: italic; }
 @media(max-width:720px){#music{grid-template-columns:1fr}}
 
 .music-toggle{position:fixed;right:1rem;bottom:1rem;z-index:3;border:1px solid #a9907c;border-radius:2rem;background:#fbf4e6;color:#68182d;padding:.55rem .9rem;cursor:pointer}
+
+/* Perforations sit in the rebate outside the photographic image. */
+.print img, .vow figure img, .photo-grid img {
+  --rail: clamp(7px, 1.2vw, 12px);
+  padding: 2px var(--rail);
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 5px, #e4d2b5 5px 9px, transparent 9px 16px) left calc(var(--rail) / 2 - 2px) top / 4px 100% no-repeat,
+    repeating-linear-gradient(to bottom, transparent 0 5px, #e4d2b5 5px 9px, transparent 9px 16px) right calc(var(--rail) / 2 - 2px) top / 4px 100% no-repeat,
+    #493631;
+}
+#reply form, #reply input, #reply button, #status {font-family:var(--chinese)}
+header .brand img {display:block;width:2.65rem;height:2.65rem;border-radius:2px}
+@media(max-width:720px){header .brand img {width:2.25rem;height:2.25rem}}
